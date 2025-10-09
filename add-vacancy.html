@@ -1,0 +1,506 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Vacancy - FacultyFuture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="#3B82F6"/>
+                    <path d="M10 30V10H30V30H10ZM14 26H26V14H14V26Z" fill="white"/>
+                    <path d="M18 18H22V22H18V18Z" fill="white"/>
+                </svg>
+                <span>FacultyFuture</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><button id="authBtn">Login/Signup</button></li>
+                    <li><a href="faculty.html" class="nav-link">View Faculty</a></li>
+                    <li><a href="new.html" class="nav-link">View Vacancies</a></li>
+                    <li><a href="add-vacancy.html" class="nav-link active">Add Vacancy</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="add-vacancy">
+            <div class="container">
+                <h1>Add New Vacancy</h1>
+                <form id="vacancyForm" class="vacancy-form">
+                    <div class="form-group">
+                        <label for="position">Position Title</label>
+                        <input type="text" id="position" name="position" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <input type="text" id="department" name="department" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expertise">Expertise Required</label>
+                        <input type="text" id="expertise" name="expertise" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="deadline">Application Deadline</label>
+                        <input type="date" id="deadline" name="deadline" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Job Description</label>
+                        <textarea id="description" name="description" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Add Vacancy</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>FacultyFuture</h3>
+                    <p>KK Wagh Engineering Institute and Research College</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FacultyFuture. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="add-vacancy.js"></script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Vacancy - FacultyFuture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <style>
+        /* Enhanced Styles for Add Vacancy Page */
+        .add-vacancy {
+            padding: 4rem 0;
+            min-height: calc(100vh - 200px);
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .add-vacancy .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .add-vacancy h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 2.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .vacancy-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group input:hover,
+        .form-group textarea:hover {
+            border-color: #cbd5e1;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Spacing utilities */
+        .spacing-sm {
+            height: 1rem;
+        }
+
+        .spacing-md {
+            height: 2rem;
+        }
+
+        .spacing-lg {
+            height: 3rem;
+        }
+
+        .spacing-xl {
+            height: 4rem;
+        }
+
+        /* Floating label effect */
+        .form-group input:focus + .floating-label,
+        .form-group textarea:focus + .floating-label,
+        .form-group input:not(:placeholder-shown) + .floating-label,
+        .form-group textarea:not(:placeholder-shown) + .floating-label {
+            top: -12px;
+            left: 12px;
+            font-size: 0.8rem;
+            background: white;
+            padding: 0 8px;
+            color: #3b82f6;
+        }
+
+        /* Success animation */
+        @keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .success {
+            animation: successPulse 0.6s ease;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .add-vacancy {
+                padding: 2rem 0;
+            }
+            
+            .vacancy-form {
+                padding: 2rem;
+                margin: 0 1rem;
+            }
+            
+            .add-vacancy h1 {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+        }
+
+        /* Glass morphism effect for modern look */
+        .vacancy-form {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Custom focus styles */
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-width: 2px;
+            border-style: solid;
+        }
+
+        /* Placeholder styling */
+        ::placeholder {
+            color: #9ca3af;
+            font-style: italic;
+        }
+
+        /* Selection color */
+        ::selection {
+            background: rgba(59, 130, 246, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="#3B82F6"/>
+                    <path d="M10 30V10H30V30H10ZM14 26H26V14H14V26Z" fill="white"/>
+                    <path d="M18 18H22V22H18V18Z" fill="white"/>
+                </svg>
+                <span>FacultyFuture</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><button id="authBtn">Login/Signup</button></li>
+                    <li><a href="faculty.html" class="nav-link">View Faculty</a></li>
+                    <li><a href="new.html" class="nav-link">View Vacancies</a></li>
+                    <li><a href="add-vacancy.html" class="nav-link active">Add Vacancy</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="add-vacancy">
+            <div class="container">
+                <h1>Add New Vacancy</h1>
+                <div class="spacing-md"></div>
+                <form id="vacancyForm" class="vacancy-form">
+                    <div class="form-group">
+                        <label for="position">Position Title</label>
+                        <input type="text" id="position" name="position" required placeholder="e.g., Assistant Professor">
+                    </div>
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <input type="text" id="department" name="department" required placeholder="e.g., Computer Science">
+                    </div>
+                    <div class="form-group">
+                        <label for="expertise">Expertise Required</label>
+                        <input type="text" id="expertise" name="expertise" required placeholder="e.g., Machine Learning, AI">
+                    </div>
+                    <div class="form-group">
+                        <label for="deadline">Application Deadline</label>
+                        <input type="date" id="deadline" name="deadline" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Job Description</label>
+                        <textarea id="description" name="description" rows="5" required placeholder="Describe the role, responsibilities, and requirements..."></textarea>
+                    </div>
+                    <div class="spacing-md"></div>
+                    <button type="submit" class="submit-btn">Add Vacancy</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div class="spacing-xl"></div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>FacultyFuture</h3>
+                    <p>KK Wagh Engineering Institute and Research College</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FacultyFuture. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simplified add-vacancy.js embedded directly
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Add Vacancy page loaded');
+            
+            const vacancyForm = document.getElementById('vacancyForm');
+            const authBtn = document.getElementById('authBtn');
+            
+            if (!vacancyForm) {
+                console.error('Vacancy form not found!');
+                return;
+            }
+            
+            if (!authBtn) {
+                console.error('Auth button not found!');
+                return;
+            }
+
+            // Check authentication status
+            checkAuthStatus();
+
+            // Handle form submission
+            vacancyForm.onsubmit = async function(e) {
+                e.preventDefault();
+
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    alert('Please login first');
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                const formData = {
+                    position: document.getElementById('position').value,
+                    department: document.getElementById('department').value,
+                    expertise: document.getElementById('expertise').value,
+                    deadline: document.getElementById('deadline').value,
+                    description: document.getElementById('description').value
+                };
+
+                try {
+                    // Add loading state to button
+                    const submitBtn = document.querySelector('.submit-btn');
+                    const originalText = submitBtn.textContent;
+                    submitBtn.textContent = 'Adding...';
+                    submitBtn.disabled = true;
+
+                    const response = await fetch('http://localhost:5000/faculty/vacancy', {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    const data = await response.json();
+                    
+                    if (!response.ok) {
+                        throw new Error(data.error || 'Failed to add vacancy');
+                    }
+
+                    // Show success animation
+                    submitBtn.textContent = 'Added Successfully!';
+                    submitBtn.classList.add('success');
+                    submitBtn.disabled = true;
+                    
+                    setTimeout(() => {
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('success');
+                        vacancyForm.reset();
+                        alert('Vacancy added successfully!');
+                    }, 2000);
+
+                } catch (error) {
+                    console.error('Error adding vacancy:', error);
+                    
+                    // Reset button state
+                    const submitBtn = document.querySelector('.submit-btn');
+                    submitBtn.textContent = 'Add Vacancy';
+                    submitBtn.disabled = false;
+
+                    alert('Failed to add vacancy: ' + error.message);
+                }
+            };
+
+            // Check if user is authenticated
+            function checkAuthStatus() {
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    window.location.href = 'index.html';
+                    return;
+                }
+                
+                // Update auth button to show logout
+                authBtn.textContent = 'Logout';
+                authBtn.onclick = function() {
+                    localStorage.removeItem('token');
+                    window.location.href = 'index.html';
+                };
+            }
+
+            // GSAP animations
+            if (typeof gsap !== 'undefined') {
+                gsap.from('.add-vacancy h1', { 
+                    opacity: 0, 
+                    y: -30, 
+                    duration: 1, 
+                    ease: 'power3.out',
+                    delay: 0.3
+                });
+                
+                gsap.from('.vacancy-form', { 
+                    opacity: 0, 
+                    y: 30, 
+                    duration: 1, 
+                    delay: 0.5, 
+                    ease: 'power3.out' 
+                });
+                
+                gsap.from('.form-group', {
+                    opacity: 0,
+                    x: -20,
+                    duration: 0.6,
+                    stagger: 0.1,
+                    delay: 0.8,
+                    ease: 'power2.out'
+                });
+            }
+        });
+    </script>
+</body>
+</html>
